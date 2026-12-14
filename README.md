@@ -1,39 +1,28 @@
-# Taiwan Quest — Mission Control v0.1
+# Taiwan Quest – Mission Control v0.2
 
-Mobile-first, static, offline-capable operator console. No dependencies, server, credentials, or build step.
+FS–001 · The Formosa Archive · Operator Edition
 
 ## GitHub Pages
 
-1. Create a repository named `taiwan-quest-mission-control` (public is sufficient for the empty application shell).
-2. Upload the contents of this folder to the repository root, not the parent folder. Keep `.nojekyll` if possible.
-3. Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/(root)` → Save.
-4. Open the published HTTPS address shown in Settings → Pages. On a phone, use Safari or Chrome and add to the home screen.
-5. Import private mission data through Backup → Import JSON. Never upload private backups or real assets to the repository.
+1. 將本 ZIP 解壓縮，將其中所有檔案（包括 `.nojekyll`）上傳至原 Mission Control repository 根目錄並取代 v0.1。
+2. Settings → Pages → Deploy from a branch → main / (root) → Save。
+3. 用手機開啟實際 GitHub Pages 網址。第一次載入需要網路。可加入主畫面。
+4. 在最終使用的瀏覽器或主畫面 App 中，匯入另外提供的 `FS001-Mission-Control-v0.2-PRIVATE.json`。此檔包含完整答案、紙本影像和音檔，**不可上傳至 GitHub**。
+5. 確認資料已載入後，飛航模式下重新開啟，測試紙本頁面、兩段音檔及任務狀態。
 
-## Features
+## 功能
 
-- Dashboard and six editable empty F-series mission entries; add M-series missions yourself.
-- Status, start/end timestamps, player answers, notes, solution dossiers, four hint levels and usage tracking.
-- Local backup attachments (20 MB total), Field Device URL, operation log.
-- IndexedDB storage; full JSON export/import including attachments. Import replaces all existing records.
-- Service worker caches the app shell only; first online load required. No cross-device synchronization.
+- 任務順序：依紙本章節及必要的前後解碼流程排列，10 個進度項目，6 種手動狀態。
+- 解答思路：標準答案、推導、提示、備案、紙本參照；可編輯答案與思路，記錄玩家答案／個別備註。不含行動紀錄。
+- 備用明信片：4 組依現有資料重建的文字備援，非原始印刷稿；可附上真正的正反面照片或 PDF。另有全部 14 張上傳頁面的離線原圖。
+- 數字電台：兩段由先前提供的 IRD059 語音樣本及數字對照重組的 MP3（每組兩次）；尚需人工聽校，可替換。
+- 資料：IndexedDB，本機儲存，整包 JSON 匯出／匯入。v0.2 使用新資料庫，與 v0.1 隔離；匯入會替換現有 v0.2 資料，請先備份。沒有自動同步、PIN 或加密。不要將私人 JSON 或廣播音檔公開上傳。
+- 玩家端備援：可保存、開啟玩家端 URL；不是完整 Field Device 副本，連結本身可能需要網路。
 
-## Privacy and limitations
+## 校對事項
 
-This is a public application shell, not a password-protected portal. Private information is stored locally in the browser, unencrypted, and is not uploaded by the app. A person with access to the device/browser or other code on the same origin may access it. Use a separate browser profile or device; avoid publishing other untrusted pages on the same GitHub Pages origin. Export backups frequently and store them securely. Browser data can be cleared or evicted. Do not upload private JSON to GitHub. External Field Device links do not guarantee offline operation. Actual Field Device integration, PIN lock, and final assets are not included. One active operator tab at a time.
+本次上傳頁面編號為 M04–M15，優先於舊頁碼。初始廣播、Key II/III、歷史訪談及結局參照先前設定。M05 只有兩個假名及 END，第三格是否預留給 END 需確認；M09、M13 實際交付卡與精確現場位置仍待確認。初始與結局廣播皆由已標記樣本重建，未完成人工聽校。
 
-## Acceptance test on phone
+## 本機預覽
 
-1. Open once online; add a mission and edit an answer and hint.
-2. Change state and use a hint; verify dashboard and operation log.
-3. Add a small file and export JSON. Restore JSON (replacement confirmed).
-4. Close/reopen, then activate airplane mode and reopen; confirm data and app shell remain accessible.
-5. Verify file preview/download and home-screen icon. Repeat on the intended iOS or Android device.
-
-## Local testing
-
-Serve the folder with `python -m http.server 8000` and open `http://localhost:8000`. A standalone preview HTML may also be supplied separately; local file storage behavior depends on the browser and the service worker is disabled in file mode.
-
-## Release maintenance
-
-When changing shell files, increment `CACHE` in `sw.js` to invalidate the previous shell. Back up operator data before updating.
+另外提供單一 HTML 試用版，可在瀏覽器開啟並匯入私人 JSON。file:// 模式不提供 Service Worker；各瀏覽器對本機檔案持久化有不同限制。正式使用請部署 HTTPS。
