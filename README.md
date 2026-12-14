@@ -1,17 +1,7 @@
-# Taiwan Quest – Mission Control v0.2.1
+# Taiwan Quest – Mission Control v0.3
 
-## GitHub Pages 部署
+將本 ZIP 解壓縮，將所有檔案（包括 assets 資料夾）上傳至 GitHub Pages Repository 根目錄。Settings → Pages → main / (root)。不用 npm、不用匯入 JSON、不用設定網址或密碼。更新舊版請完整取代舊檔案，重新整理頁面。首次連線載入後，Service Worker 下載所有資源供離線使用。
 
-1. 解壓縮 ZIP，將全部檔案上傳到原 Mission Control Repository 的根目錄，取代舊版。`index.html`、`missions.json`、`app.js`、`sw.js` 必須在同一目錄。保留 `.nojekyll`。
-2. Settings → Pages → Deploy from a branch → main / (root) → Save。
-3. 開啟 GitHub Pages 網址。首次開啟會自動載入 `missions.json`，不需額外匯入或密碼。舊版可能需重新整理一次，讓新版 Service Worker 接管。
-4. 在最終使用的手機瀏覽器或主畫面 App 確認資料已顯示，並完成首次連網載入後，測試飛航模式。
+四頁：任務解答（10 個展開式任務）、明信片備份（7 張正反面）、解謎遊戲備份（14 頁原圖翻頁）、數字電台（原 v0.2 備用音檔，待 Field Device 定稿更新）。無任務進度、匯入匯出或玩家網址。字型優先使用裝置上的台北黑體、微軟正黑體；未安裝則使用系統繁體中文無襯線字型，未附字型檔。
 
-## 資料
-
-- 內建 10 個任務、4 張文字備援卡、14 張原始紙本圖及兩段 MP3。
-- 既有 v0.2 本機資料優先保留，不因重新部署而覆蓋。新裝置使用網站內建資料。網站資料變更不會自動合併既有本機資料；可用匯入／還原功能手動替換，請先匯出備份。
-- 進度、筆記、答案修改與替換附件儲存在 IndexedDB，不同步到 GitHub。完整 JSON 匯出／匯入仍可使用。
-- 不含行動紀錄、PIN 或加密。部署內容可由具有網站存取權的人讀取，僅知道網址不構成存取控制。
-- 音檔仍待人工聽校；備援卡為文字重建版，非正式印刷原稿。
-- 不需要 npm、伺服器或 API key。請以 HTTPS 網站使用，不建議直接雙擊 index.html（file:// 的 fetch 與 Service Worker 受到瀏覽器限制）。
+原始圖像均直接使用使用者提供的 WebP 檔案，未重繪。紙本備份為目前已提供的封面、M04–M15、結局頁；古地圖及開場信在明信片備份。JSON 與音訊、圖片皆隨部署公開可讀，依使用者要求不額外保護。音訊仍為試用版，未經人工聽校。資料與 Field Device 最終版本尚需核對。

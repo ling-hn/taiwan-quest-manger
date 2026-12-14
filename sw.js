@@ -1,16 +1,5 @@
-// Scope-specific, versioned cache for GitHub Pages project paths.
-const PREFIX='formosa-mc:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.2.1';
-const FILES=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./missions.json'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
-  e.respondWith(caches.open(CACHE).then(async c=>{
-    if(e.request.mode==='navigate'){
-      try{const r=await fetch(e.request);if(r.ok)return r;}catch{}
-      return (await c.match('./index.html'))||Response.error();
-    }
-    return (await c.match(e.request))||fetch(e.request);
-  }));
-});
+const CACHE='fs001-mission-control-v030';
+const FILES=["./", "./index.html", "./style.css?v=030", "./app.js?v=030", "./missions.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./assets/cards/01-back.webp", "./assets/cards/01-front.webp", "./assets/cards/02-back.webp", "./assets/cards/02-front.webp", "./assets/cards/03-back.webp", "./assets/cards/03-front.webp", "./assets/cards/04-back.webp", "./assets/cards/04-front.webp", "./assets/cards/05-back.webp", "./assets/cards/05-front.webp", "./assets/cards/06-back.webp", "./assets/cards/06-front.webp", "./assets/cards/07-back.webp", "./assets/cards/07-front.webp", "./assets/pages/15.webp", "./assets/pages/16.webp", "./assets/pages/17.webp", "./assets/pages/18.webp", "./assets/pages/19.webp", "./assets/pages/20.webp", "./assets/pages/21.webp", "./assets/pages/22.webp", "./assets/pages/23.webp", "./assets/pages/24.webp", "./assets/pages/25.webp", "./assets/pages/26.webp", "./assets/pages/27.webp", "./assets/pages/28.webp", "./assets/radio/FS001-final-backup.mp3", "./assets/radio/FS001-initial-backup.mp3"];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting();})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE&&(key.startsWith('fs001-mission-control-')||key.startsWith('formosa-mc-')))await caches.delete(key);await self.clients.claim();})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin||!req.url.startsWith(self.registration.scope))return;event.respondWith((async()=>{const c=await caches.open(CACHE);if(req.mode==='navigate'){try{return await fetch(req);}catch{return await c.match('./index.html');}}return (await c.match(req))||fetch(req);})());});
