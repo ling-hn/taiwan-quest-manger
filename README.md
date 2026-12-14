@@ -1,28 +1,17 @@
-# Taiwan Quest – Mission Control v0.2
+# Taiwan Quest – Mission Control v0.2.1
 
-FS–001 · The Formosa Archive · Operator Edition
+## GitHub Pages 部署
 
-## GitHub Pages
-
-1. 將本 ZIP 解壓縮，將其中所有檔案（包括 `.nojekyll`）上傳至原 Mission Control repository 根目錄並取代 v0.1。
+1. 解壓縮 ZIP，將全部檔案上傳到原 Mission Control Repository 的根目錄，取代舊版。`index.html`、`missions.json`、`app.js`、`sw.js` 必須在同一目錄。保留 `.nojekyll`。
 2. Settings → Pages → Deploy from a branch → main / (root) → Save。
-3. 用手機開啟實際 GitHub Pages 網址。第一次載入需要網路。可加入主畫面。
-4. 在最終使用的瀏覽器或主畫面 App 中，匯入另外提供的 `FS001-Mission-Control-v0.2-PRIVATE.json`。此檔包含完整答案、紙本影像和音檔，**不可上傳至 GitHub**。
-5. 確認資料已載入後，飛航模式下重新開啟，測試紙本頁面、兩段音檔及任務狀態。
+3. 開啟 GitHub Pages 網址。首次開啟會自動載入 `missions.json`，不需額外匯入或密碼。舊版可能需重新整理一次，讓新版 Service Worker 接管。
+4. 在最終使用的手機瀏覽器或主畫面 App 確認資料已顯示，並完成首次連網載入後，測試飛航模式。
 
-## 功能
+## 資料
 
-- 任務順序：依紙本章節及必要的前後解碼流程排列，10 個進度項目，6 種手動狀態。
-- 解答思路：標準答案、推導、提示、備案、紙本參照；可編輯答案與思路，記錄玩家答案／個別備註。不含行動紀錄。
-- 備用明信片：4 組依現有資料重建的文字備援，非原始印刷稿；可附上真正的正反面照片或 PDF。另有全部 14 張上傳頁面的離線原圖。
-- 數字電台：兩段由先前提供的 IRD059 語音樣本及數字對照重組的 MP3（每組兩次）；尚需人工聽校，可替換。
-- 資料：IndexedDB，本機儲存，整包 JSON 匯出／匯入。v0.2 使用新資料庫，與 v0.1 隔離；匯入會替換現有 v0.2 資料，請先備份。沒有自動同步、PIN 或加密。不要將私人 JSON 或廣播音檔公開上傳。
-- 玩家端備援：可保存、開啟玩家端 URL；不是完整 Field Device 副本，連結本身可能需要網路。
-
-## 校對事項
-
-本次上傳頁面編號為 M04–M15，優先於舊頁碼。初始廣播、Key II/III、歷史訪談及結局參照先前設定。M05 只有兩個假名及 END，第三格是否預留給 END 需確認；M09、M13 實際交付卡與精確現場位置仍待確認。初始與結局廣播皆由已標記樣本重建，未完成人工聽校。
-
-## 本機預覽
-
-另外提供單一 HTML 試用版，可在瀏覽器開啟並匯入私人 JSON。file:// 模式不提供 Service Worker；各瀏覽器對本機檔案持久化有不同限制。正式使用請部署 HTTPS。
+- 內建 10 個任務、4 張文字備援卡、14 張原始紙本圖及兩段 MP3。
+- 既有 v0.2 本機資料優先保留，不因重新部署而覆蓋。新裝置使用網站內建資料。網站資料變更不會自動合併既有本機資料；可用匯入／還原功能手動替換，請先匯出備份。
+- 進度、筆記、答案修改與替換附件儲存在 IndexedDB，不同步到 GitHub。完整 JSON 匯出／匯入仍可使用。
+- 不含行動紀錄、PIN 或加密。部署內容可由具有網站存取權的人讀取，僅知道網址不構成存取控制。
+- 音檔仍待人工聽校；備援卡為文字重建版，非正式印刷原稿。
+- 不需要 npm、伺服器或 API key。請以 HTTPS 網站使用，不建議直接雙擊 index.html（file:// 的 fetch 與 Service Worker 受到瀏覽器限制）。
