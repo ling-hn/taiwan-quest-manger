@@ -1,7 +1,10 @@
-# Taiwan Quest – Mission Control v0.3
+# Taiwan Quest – Mission Control v0.4
 
-將本 ZIP 解壓縮，將所有檔案（包括 assets 資料夾）上傳至 GitHub Pages Repository 根目錄。Settings → Pages → main / (root)。不用 npm、不用匯入 JSON、不用設定網址或密碼。更新舊版請完整取代舊檔案，重新整理頁面。首次連線載入後，Service Worker 下載所有資源供離線使用。
+Upload all files in this ZIP to the **Mission Control** GitHub Pages repository root (not the player repository). In Settings → Pages select main / (root). Open the site online, confirm v0.4 and allow offline caching to finish. If an old page remains, close all Mission Control tabs, reopen online and reload. The two HTML files contain their own images/audio/styles/scripts. Keep both HTML files and the service worker together.
 
-四頁：任務解答（10 個展開式任務）、明信片備份（7 張正反面）、解謎遊戲備份（14 頁原圖翻頁）、數字電台（原 v0.2 備用音檔，待 Field Device 定稿更新）。無任務進度、匯入匯出或玩家網址。字型優先使用裝置上的台北黑體、微軟正黑體；未安裝則使用系統繁體中文無襯線字型，未附字型檔。
-
-原始圖像均直接使用使用者提供的 WebP 檔案，未重繪。紙本備份為目前已提供的封面、M04–M15、結局頁；古地圖及開場信在明信片備份。JSON 與音訊、圖片皆隨部署公開可讀，依使用者要求不額外保護。音訊仍為試用版，未經人工聽校。資料與 Field Device 最終版本尚需核對。
+- index.html: operator archive (10 solutions, 7 double-sided cards, 14 book pages and 2 recordings).
+- field-device.html: complete offline backup of the supplied Field Device v2.3; original tool logic and audio are unchanged; only the return link is added.
+- Both radio backups use exactly the MP3 bytes from the supplied Field Device. The coordinate output is synchronized to 23.477852, 120.454415.
+- Google Maps is an external service and may require connectivity. The coordinate converter itself is local.
+- No account, PIN, import/export, progress bar or log. The operator archive contains spoilers, so do not upload it to the player repository or share its URL with the player. A public Pages URL is not access-controlled.
+- Original embedded font notices remain inside the Field Device file.

@@ -1,5 +1,32 @@
-const CACHE='fs001-mission-control-v030';
-const FILES=["./", "./index.html", "./style.css?v=030", "./app.js?v=030", "./missions.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./assets/cards/01-back.webp", "./assets/cards/01-front.webp", "./assets/cards/02-back.webp", "./assets/cards/02-front.webp", "./assets/cards/03-back.webp", "./assets/cards/03-front.webp", "./assets/cards/04-back.webp", "./assets/cards/04-front.webp", "./assets/cards/05-back.webp", "./assets/cards/05-front.webp", "./assets/cards/06-back.webp", "./assets/cards/06-front.webp", "./assets/cards/07-back.webp", "./assets/cards/07-front.webp", "./assets/pages/15.webp", "./assets/pages/16.webp", "./assets/pages/17.webp", "./assets/pages/18.webp", "./assets/pages/19.webp", "./assets/pages/20.webp", "./assets/pages/21.webp", "./assets/pages/22.webp", "./assets/pages/23.webp", "./assets/pages/24.webp", "./assets/pages/25.webp", "./assets/pages/26.webp", "./assets/pages/27.webp", "./assets/pages/28.webp", "./assets/radio/FS001-final-backup.mp3", "./assets/radio/FS001-initial-backup.mp3"];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting();})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE&&(key.startsWith('fs001-mission-control-')||key.startsWith('formosa-mc-')))await caches.delete(key);await self.clients.claim();})()));
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin||!req.url.startsWith(self.registration.scope))return;event.respondWith((async()=>{const c=await caches.open(CACHE);if(req.mode==='navigate'){try{return await fetch(req);}catch{return await c.match('./index.html');}}return (await c.match(req))||fetch(req);})());});
+"use strict";
+const ROOT = new URL('./', self.location.href).href;
+const PREFIX = 'fs001-mission-control-v04-' + ROOT;
+const CACHE = PREFIX + '-20261215';
+const INDEX = new URL('index.html', ROOT).href;
+const DEVICE = new URL('field-device.html', ROOT).href;
+const FILES = [INDEX, DEVICE, ...['manifest.webmanifest','icon-192.png','icon-512.png'].map(f => new URL(f, ROOT).href)];
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key !== CACHE && key.startsWith(PREFIX)) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(ROOT)) return;
+  const url = new URL(req.url); url.search = ''; url.hash = '';
+  const key = url.href === ROOT ? INDEX : url.href;
+  if (!FILES.includes(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    // Use the installed pair consistently, so offline startup never mixes revisions.
+    const saved = await cache.match(key);
+    if (saved) return saved;
+    return fetch(req);
+  })());
+});
